@@ -97,7 +97,7 @@ defender distance, dribbles and time pressure can help **coaches** design better
             "Distance to the closest defender",
         ],
     })
-    st.dataframe(feature_info, hide_index=True, use_container_width=True)
+    st.dataframe(feature_info, hide_index=True, width="stretch")
 
     st.markdown("**Columns removed from the model and why:**")
     dropped_info = pd.DataFrame({
@@ -112,20 +112,20 @@ defender distance, dribbles and time pressure can help **coaches** design better
                    "Names / IDs of real people: no numeric meaning, too many categories, privacy",
                    "Replaced by GAME_CLOCK_SEC (numeric version)"],
     })
-    st.dataframe(dropped_info, hide_index=True, use_container_width=True)
+    st.dataframe(dropped_info, hide_index=True, width="stretch")
 
     # ---- Raw data ----
     st.subheader("Raw data preview")
     st.write(f"Shape of the original dataset: **{raw.shape[0]:,} rows × {raw.shape[1]} columns**")
-    st.dataframe(raw.head(20), use_container_width=True)
+    st.dataframe(raw.head(20), width="stretch")
 
     col_a, col_b = st.columns(2)
     with col_a:
         st.markdown("**Data types**")
-        st.dataframe(raw.dtypes.astype(str).rename("dtype"), use_container_width=True)
+        st.dataframe(raw.dtypes.astype(str).rename("dtype"), width="stretch")
     with col_b:
         st.markdown("**Summary statistics (numeric columns)**")
-        st.dataframe(raw.describe().T.round(2), use_container_width=True)
+        st.dataframe(raw.describe().T.round(2), width="stretch")
 
     # ---- Model data ----
     st.subheader("Data used for modelling")
@@ -134,7 +134,7 @@ After cleaning (see Tab 3) we work with a **random sample of {SAMPLE_SIZE:,} sho
 (`random_state={RANDOM_STATE}`) so that the app stays fast on the free Streamlit Cloud server.
 Because the sample is random and large, it keeps the same patterns as the full data.
 """)
-    st.dataframe(df.head(10), use_container_width=True)
+    st.dataframe(df.head(10), width="stretch")
 
     # ---- Class distribution ----
     st.subheader("Class distribution of the target")
